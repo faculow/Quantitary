@@ -22,8 +22,8 @@
     var ultimoReporte = ViewBag.UltimoReporte as Quantitary.Models.ReporteGuardado;
 }
 
-<div class="panel quantitary-page reports-page">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 quantitary-page-header">
+<section class="panel quantitary-page reports-page">
+    <header class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 quantitary-page-header">
         <div>
             <h2 class="mb-1">Reportes</h2>
             <p class="text-muted mb-0">Creá y visualizá reportes del negocio.</p>
@@ -31,7 +31,7 @@
         <a asp-controller="Home" asp-action="HistorialReportes" class="btn btn-outline-primary">
             Historial de reportes
         </a>
-    </div>
+    </header>
 
     @if (!string.IsNullOrWhiteSpace(exito))
     {
@@ -43,128 +43,124 @@
         <div class="alert alert-warning">@cancelado</div>
     }
 
-    <div class="row g-4">
-        <div class="col-12">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5 class="card-title mb-3">Crear reporte</h5>
+    <section class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title mb-3">Crear reporte</h5>
 
-                    <form id="formCrearReporte" asp-controller="Home" asp-action="GuardarReporte" method="post" class="row g-3">
-                        @Html.AntiForgeryToken()
+            <form id="formCrearReporte" asp-controller="Home" asp-action="GuardarReporte" method="post" class="row g-3">
+                @Html.AntiForgeryToken()
 
-                        <div class="col-12">
-                            <label asp-for="Nombre" class="form-label">Nombre del reporte</label>
-                            <input asp-for="Nombre" class="form-control" placeholder="Ej: Reporte de ventas semanal" />
-                            <span asp-validation-for="Nombre" class="text-danger small"></span>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label asp-for="TipoReporte" class="form-label">Tipo de reporte</label>
-                            <select asp-for="TipoReporte" class="form-select">
-                                <option value="Ventas">Ventas</option>
-                                <option value="Stock">Stock</option>
-                                <option value="Productos">Productos</option>
-                                <option value="Finanzas">Finanzas</option>
-                            </select>
-                            <span asp-validation-for="TipoReporte" class="text-danger small"></span>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label asp-for="PeriodoTiempo" class="form-label">Período de tiempo</label>
-                            <select asp-for="PeriodoTiempo" class="form-select">
-                                <option value="Diario">Diario</option>
-                                <option value="Semanal">Semanal</option>
-                                <option value="Mensual" selected>Mensual</option>
-                                <option value="Trimestral">Trimestral</option>
-                                <option value="Anual">Anual</option>
-                            </select>
-                            <span asp-validation-for="PeriodoTiempo" class="text-danger small"></span>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label asp-for="FormatoReporte" class="form-label">Formato del reporte</label>
-                            <select asp-for="FormatoReporte" class="form-select">
-                                <option value="PDF">PDF</option>
-                                <option value="Excel">Excel</option>
-                                <option value="CSV">CSV</option>
-                                <option value="HTML">HTML</option>
-                            </select>
-                            <span asp-validation-for="FormatoReporte" class="text-danger small"></span>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label asp-for="FrecuenciaActualizacion" class="form-label">Cada cuánto se actualiza</label>
-                            <select asp-for="FrecuenciaActualizacion" class="form-select">
-                                <option value="Manual">Manual</option>
-                                <option value="Diario">Diario</option>
-                                <option value="Semanal">Semanal</option>
-                                <option value="Mensual">Mensual</option>
-                            </select>
-                            <span asp-validation-for="FrecuenciaActualizacion" class="text-danger small"></span>
-                        </div>
-
-                        <div class="col-12" id="selectorProductosReporte">
-                            <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-2">
-                                <div>
-                                    <label class="form-label mb-1">Productos a analizar</label>
-                                    <div class="form-text mt-0">Seleccioná uno o más productos.</div>
-                                </div>
-                                <span id="cantidadProductosSeleccionados" class="badge text-bg-primary">0 seleccionados</span>
-                            </div>
-
-                            <div class="row g-2 mb-3">
-                                <div class="col-md-7">
-                                    <label for="buscarProductoReporte" class="form-label">Buscar producto</label>
-                                    <input id="buscarProductoReporte" type="search" class="form-control" placeholder="Nombre o SKU" />
-                                </div>
-                                <div class="col-md-5">
-                                    <label for="categoriaProductoReporte" class="form-label">Categoría</label>
-                                    <select id="categoriaProductoReporte" class="form-select">
-                                        <option value="">Todas</option>
-                                        @foreach (var categoria in productosDisponibles.Select(producto => producto.Categoria).Where(categoria => !string.IsNullOrWhiteSpace(categoria)).Distinct().OrderBy(categoria => categoria))
-                                        {
-                                            <option value="@categoria">@categoria</option>
-                                        }
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="reporte-productos-grid" id="ProductosIds">
-                                @foreach (var producto in productosDisponibles)
-                                {
-                                    var seleccionado = Model.ProductosIds != null && Model.ProductosIds.Contains(producto.Id);
-                                    <label class="reporte-producto-card @(seleccionado ? "seleccionada" : "")"
-                                           data-nombre="@producto.Nombre"
-                                           data-sku="@producto.Sku"
-                                           data-categoria="@producto.Categoria">
-                                        <input class="reporte-producto-check" type="checkbox" name="ProductosIds" value="@producto.Id" checked="@seleccionado" />
-                                        <span class="reporte-producto-top">
-                                            <span class="product-sku">@producto.Sku</span>
-                                            <span class="stock-badge @(producto.StockActual <= 0 ? "danger" : producto.StockActual < producto.StockMinimo ? "orange" : "ok")">
-                                                @producto.StockActual uds.
-                                            </span>
-                                        </span>
-                                        <strong class="reporte-producto-nombre">@producto.Nombre</strong>
-                                        <span class="reporte-producto-info">Categoría: @(string.IsNullOrWhiteSpace(producto.Categoria) ? "Sin categoría" : producto.Categoria)</span>
-                                        <span class="reporte-producto-precio">$@producto.Precio.ToString("N2")</span>
-                                        <span class="reporte-producto-seleccion">@(seleccionado ? "Seleccionado" : "Seleccionar")</span>
-                                    </label>
-                                }
-                            </div>
-
-                            <span asp-validation-for="ProductosIds" class="text-danger small"></span>
-                            <div class="form-text">El resumen y el detalle mostrarán únicamente los productos seleccionados.</div>
-                        </div>
-
-                        <div class="col-12 d-flex gap-2 justify-content-end">
-                            <button type="submit" class="btn btn-primary">Guardar</button>
-                            <button type="reset" class="btn btn-outline-secondary" onclick="setTimeout(actualizarSelectorProductos, 0)">Restablecer parámetros</button>
-                        </div>
-                    </form>
+                <div class="col-12">
+                    <label asp-for="Nombre" class="form-label">Nombre del reporte</label>
+                    <input asp-for="Nombre" class="form-control" placeholder="Ej: Reporte de ventas semanal" />
+                    <span asp-validation-for="Nombre" class="text-danger small"></span>
                 </div>
-            </div>
+
+                <div class="col-md-6">
+                    <label asp-for="TipoReporte" class="form-label">Tipo de reporte</label>
+                    <select asp-for="TipoReporte" class="form-select">
+                        <option value="Ventas">Ventas</option>
+                        <option value="Stock">Stock</option>
+                        <option value="Productos">Productos</option>
+                        <option value="Finanzas">Finanzas</option>
+                    </select>
+                    <span asp-validation-for="TipoReporte" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="PeriodoTiempo" class="form-label">Período de tiempo</label>
+                    <select asp-for="PeriodoTiempo" class="form-select">
+                        <option value="Diario">Diario</option>
+                        <option value="Semanal">Semanal</option>
+                        <option value="Mensual" selected>Mensual</option>
+                        <option value="Trimestral">Trimestral</option>
+                        <option value="Anual">Anual</option>
+                    </select>
+                    <span asp-validation-for="PeriodoTiempo" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="FormatoReporte" class="form-label">Formato del reporte</label>
+                    <select asp-for="FormatoReporte" class="form-select">
+                        <option value="PDF">PDF</option>
+                        <option value="Excel">Excel</option>
+                        <option value="CSV">CSV</option>
+                        <option value="HTML">HTML</option>
+                    </select>
+                    <span asp-validation-for="FormatoReporte" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="FrecuenciaActualizacion" class="form-label">Cada cuánto se actualiza</label>
+                    <select asp-for="FrecuenciaActualizacion" class="form-select">
+                        <option value="Manual">Manual</option>
+                        <option value="Diario">Diario</option>
+                        <option value="Semanal">Semanal</option>
+                        <option value="Mensual">Mensual</option>
+                    </select>
+                    <span asp-validation-for="FrecuenciaActualizacion" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12" id="selectorProductosReporte">
+                    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-2">
+                        <div>
+                            <span id="productosReporteTitulo" class="form-label d-inline-block mb-1">Productos a analizar</span>
+                            <div class="form-text mt-0">Seleccioná uno o más productos.</div>
+                        </div>
+                        <span id="cantidadProductosSeleccionados" class="badge text-bg-primary">0 seleccionados</span>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-7">
+                            <label for="buscarProductoReporte" class="form-label">Buscar producto</label>
+                            <input id="buscarProductoReporte" type="search" class="form-control" placeholder="Nombre o SKU" />
+                        </div>
+                        <div class="col-md-5">
+                            <label for="categoriaProductoReporte" class="form-label">Categoría</label>
+                            <select id="categoriaProductoReporte" class="form-select">
+                                <option value="">Todas</option>
+                                @foreach (var categoria in productosDisponibles.Select(producto => producto.Categoria).Where(categoria => !string.IsNullOrWhiteSpace(categoria)).Distinct().OrderBy(categoria => categoria))
+                                {
+                                    <option value="@categoria">@categoria</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="reporte-productos-grid" id="ProductosIds" role="group" aria-labelledby="productosReporteTitulo">
+                        @foreach (var producto in productosDisponibles)
+                        {
+                            var seleccionado = Model.ProductosIds != null && Model.ProductosIds.Contains(producto.Id);
+                            <label class="reporte-producto-card @(seleccionado ? "seleccionada" : "")"
+                                   data-nombre="@producto.Nombre"
+                                   data-sku="@producto.Sku"
+                                   data-categoria="@producto.Categoria">
+                                <input class="reporte-producto-check" type="checkbox" name="ProductosIds" value="@producto.Id" checked="@seleccionado" />
+                                <span class="reporte-producto-top">
+                                    <span class="product-sku">@producto.Sku</span>
+                                    <span class="stock-badge @(producto.StockActual <= 0 ? "danger" : producto.StockActual < producto.StockMinimo ? "orange" : "ok")">
+                                        @producto.StockActual uds.
+                                    </span>
+                                </span>
+                                <strong class="reporte-producto-nombre">@producto.Nombre</strong>
+                                <span class="reporte-producto-info">Categoría: @(string.IsNullOrWhiteSpace(producto.Categoria) ? "Sin categoría" : producto.Categoria)</span>
+                                <span class="reporte-producto-precio">$@producto.Precio.ToString("N2")</span>
+                                <span class="reporte-producto-seleccion">@(seleccionado ? "Seleccionado" : "Seleccionar")</span>
+                            </label>
+                        }
+                    </div>
+
+                    <span asp-validation-for="ProductosIds" class="text-danger small"></span>
+                    <div class="form-text">El resumen y el detalle mostrarán únicamente los productos seleccionados.</div>
+                </div>
+
+                <div class="col-12 d-flex gap-2 justify-content-end">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="reset" class="btn btn-outline-secondary">Restablecer parámetros</button>
+                </div>
+            </form>
         </div>
-    </div>
+    </section>
 
     @if (ultimoReporte != null)
     {
@@ -195,7 +191,7 @@
             </div>
         </div>
     }
-</div>
+</section>
 
 @section Scripts {
     <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
@@ -244,6 +240,7 @@
         }
 
         tipoReporte?.addEventListener('change', actualizarSelectorProductos);
+        formCrearReporte?.addEventListener('reset', () => setTimeout(actualizarSelectorProductos, 0));
         productosIds.forEach(check => check.addEventListener('change', actualizarCantidadProductos));
         buscarProducto?.addEventListener('input', filtrarTarjetasProductos);
         categoriaProducto?.addEventListener('change', filtrarTarjetasProductos);

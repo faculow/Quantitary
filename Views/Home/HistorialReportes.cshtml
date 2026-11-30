@@ -12,8 +12,8 @@
     var eliminadoError = TempData["ReporteEliminadoError"] as string;
 }
 
-<div class="panel quantitary-page historial-page">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+<section class="panel quantitary-page historial-page">
+    <header class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
         <div>
             <h2 class="mb-1">Historial de reportes</h2>
             <p class="text-muted mb-0">Consultá, descargá o eliminá los reportes guardados.</p>
@@ -21,7 +21,7 @@
         <div class="text-end">
             <a asp-controller="Home" asp-action="Reportes" class="btn btn-primary btn-sm">+ Nuevo reporte</a>
         </div>
-    </div>
+    </header>
 
     @if (!string.IsNullOrWhiteSpace(eliminado))
     {
@@ -32,7 +32,7 @@
         <div class="alert alert-danger">@eliminadoError</div>
     }
 
-    <form asp-controller="Home" asp-action="HistorialReportes" method="get" class="historial-filtros mb-3">
+    <form asp-controller="Home" asp-action="HistorialReportes" method="get" class="historial-filtros mb-3" role="search">
         <div class="historial-buscador">
             <label for="busquedaHistorial" class="form-label mb-1">Buscar por nombre</label>
             <input id="busquedaHistorial" name="busqueda" type="search" class="form-control form-control-sm" value="@busqueda" placeholder="Buscar reportes..." />
@@ -143,4 +143,4 @@
     {
         <div class="border rounded p-4 text-center text-muted">No se encontraron reportes con los filtros seleccionados.</div>
     }
-</div>
+</section>

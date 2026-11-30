@@ -10,8 +10,8 @@
 
 @if (conflictosCount > 0)
 {
-    <div class="import-conflict-modal show" aria-live="polite">
-        <div class="import-conflict-backdrop"></div>
+    <div class="import-conflict-modal show" role="dialog" aria-modal="true" aria-live="polite">
+        <div class="import-conflict-backdrop" aria-hidden="true"></div>
         <div class="import-conflict-dialog">
             <div class="import-conflict-card panel">
                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -73,8 +73,8 @@
 }
 else if (conflictosPorNombreCount > 0)
 {
-    <div class="import-conflict-modal show" aria-live="polite">
-        <div class="import-conflict-backdrop"></div>
+    <div class="import-conflict-modal show" role="dialog" aria-modal="true" aria-live="polite">
+        <div class="import-conflict-backdrop" aria-hidden="true"></div>
         <div class="import-conflict-dialog">
             <div class="import-conflict-card panel">
                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -109,8 +109,8 @@ else if (conflictosPorNombreCount > 0)
                                         }
                                     </td>
                                     <td>
-                                        <input type="text" class="form-control" name="nuevosNombres" value="@conflicto.NombreSugerido" />
-                                        <input type="hidden" name="skusRenombradas" value="@conflicto.Sku" />
+                                        <input type="text" class="form-control" name="nuevosNombres" value="@conflicto.NombreSugerido" form="formRenombrarImportacion" aria-label="Nuevo nombre para @conflicto.Sku" />
+                                        <input type="hidden" name="skusRenombradas" value="@conflicto.Sku" form="formRenombrarImportacion" />
                                     </td>
                                 </tr>
                             }
@@ -118,7 +118,7 @@ else if (conflictosPorNombreCount > 0)
                     </table>
                 </div>
 
-                <form asp-action="ImportarConfirmado" method="post" class="mt-2">
+                <form id="formRenombrarImportacion" asp-action="ImportarConfirmado" method="post" class="mt-2">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="modo" value="renombrar" id="modoImportacionNombre" />
 
@@ -133,7 +133,7 @@ else if (conflictosPorNombreCount > 0)
 }
 else
 {
-    <div class="panel">
+    <section class="panel">
         <h2>Importar catálogo desde Excel</h2>
 
         @if (esUsuarioDemo && cantidadProductosDemo > 0)
@@ -162,8 +162,8 @@ else
         <form asp-action="Importar" method="post" enctype="multipart/form-data" class="row g-3">
             @Html.AntiForgeryToken()
             <div class="col-md-8">
-                <label class="form-label">Archivo Excel</label>
-                <input type="file" name="archivo" class="form-control" accept=".xlsx,.xls" required />
+                <label class="form-label" for="archivoExcel">Archivo Excel</label>
+                <input type="file" id="archivoExcel" name="archivo" class="form-control" accept=".xlsx,.xls" required />
             </div>
 
             <div class="col-md-4 d-flex align-items-end">
@@ -174,18 +174,20 @@ else
         <div class="mt-4">
             <a asp-action="Index" class="btn btn-secondary">Volver a stock</a>
         </div>
-    </div>
+    </section>
 }
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('[data-modo]').forEach(function (button) {
-            button.addEventListener('click', function () {
-                const input = document.getElementById('modoImportacion') || document.getElementById('modoImportacionNombre');
-                if (input) {
-                    input.value = button.getAttribute('data-modo');
-                }
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('[data-modo]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    const input = document.getElementById('modoImportacion') || document.getElementById('modoImportacionNombre');
+                    if (input) {
+                        input.value = button.getAttribute('data-modo');
+                    }
+                });
             });
         });
-    });
-</script>
+    </script>
+}

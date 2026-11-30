@@ -18,33 +18,33 @@
     <div class="alert alert-warning mt-3">@mensajeAdvertencia</div>
 }
 
-<div class="panel quantitary-page historial-page">
-    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2 quantitary-page-header">
+<section class="panel quantitary-page historial-page">
+    <header class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2 quantitary-page-header">
         <h2 class="mb-0">Historial</h2>
-        <div class="btn-group" role="group">
+        <div class="btn-group" role="group" aria-label="Rango del historial">
             <a class="btn btn-sm @(rango == "dia" ? "btn-primary" : "btn-outline-primary")" asp-route-rango="dia" asp-route-nombreProducto="@nombreProducto" asp-route-sku="@sku" asp-route-categoria="@categoria">Día</a>
             <a class="btn btn-sm @(rango == "semana" ? "btn-primary" : "btn-outline-primary")" asp-route-rango="semana" asp-route-nombreProducto="@nombreProducto" asp-route-sku="@sku" asp-route-categoria="@categoria">Semana</a>
             <a class="btn btn-sm @(rango == "mes" ? "btn-primary" : "btn-outline-primary")" asp-route-rango="mes" asp-route-nombreProducto="@nombreProducto" asp-route-sku="@sku" asp-route-categoria="@categoria">Mes</a>
             <a class="btn btn-sm @(rango == "año" ? "btn-primary" : "btn-outline-primary")" asp-route-rango="año" asp-route-nombreProducto="@nombreProducto" asp-route-sku="@sku" asp-route-categoria="@categoria">Año</a>
         </div>
-    </div>
+    </header>
 
     <form method="get" asp-action="Historial" class="row g-3 align-items-end mb-4">
         <input type="hidden" name="rango" value="@rango" />
 
         <div class="col-md-4">
-            <label class="form-label">Buscar por nombre</label>
-            <input type="text" name="nombreProducto" value="@nombreProducto" class="form-control" placeholder="Ej: Yogur" />
+            <label class="form-label" for="nombreProducto">Buscar por nombre</label>
+            <input type="text" id="nombreProducto" name="nombreProducto" value="@nombreProducto" class="form-control" placeholder="Ej: Yogur" />
         </div>
 
         <div class="col-md-3">
-            <label class="form-label">Buscar por SKU</label>
-            <input type="text" name="sku" value="@sku" class="form-control" placeholder="Ej: LA-001" />
+            <label class="form-label" for="sku">Buscar por SKU</label>
+            <input type="text" id="sku" name="sku" value="@sku" class="form-control" placeholder="Ej: LA-001" />
         </div>
 
         <div class="col-md-3">
-            <label class="form-label">Categoría</label>
-            <select name="categoria" class="form-select">
+            <label class="form-label" for="categoria">Categoría</label>
+            <select id="categoria" name="categoria" class="form-select">
                 <option value="">Todas</option>
                 @foreach (var item in categorias)
                 {
@@ -60,15 +60,23 @@
     </form>
 
     <div class="row g-3 mb-4">
-        <div class="col-md-3"><div class="kpi-card"><span>Ventas totales</span><strong>@(dashboard?.VentasTotales ?? 0)</strong></div></div>
-        <div class="col-md-3"><div class="kpi-card"><span>Mes con mayores ventas</span><strong>@(dashboard?.MesMayorVentas ?? "-")</strong></div></div>
-        <div class="col-md-3"><div class="kpi-card"><span>Venta promedio</span><strong>$@((dashboard?.VentaPromedioPorMes ?? 0).ToString("N2"))</strong></div></div>
-        <div class="col-md-3"><div class="kpi-card"><span>Ganancia promedio por producto</span><strong>$@((dashboard?.GananciaPromedioPorProducto ?? 0).ToString("N2"))</strong></div></div>
+        <div class="col-md-3">
+            <div class="kpi-card"><span>Ventas totales</span><strong>@(dashboard?.VentasTotales ?? 0)</strong></div>
+        </div>
+        <div class="col-md-3">
+            <div class="kpi-card"><span>Mes con mayores ventas</span><strong>@(dashboard?.MesMayorVentas ?? "-")</strong></div>
+        </div>
+        <div class="col-md-3">
+            <div class="kpi-card"><span>Venta promedio</span><strong>$@((dashboard?.VentaPromedioPorMes ?? 0).ToString("N2"))</strong></div>
+        </div>
+        <div class="col-md-3">
+            <div class="kpi-card"><span>Ganancia promedio por producto</span><strong>$@((dashboard?.GananciaPromedioPorProducto ?? 0).ToString("N2"))</strong></div>
+        </div>
     </div>
 
     <div class="row g-4 mb-4">
         <div class="col-lg-6">
-            <div class="panel subpanel podium-card">
+            <section class="panel subpanel podium-card">
                 <h3>Podio de productos más vendidos</h3>
                 @if (podioVentas.Any())
                 {
@@ -95,11 +103,11 @@
                 {
                     <div class="text-muted">No hay datos.</div>
                 }
-            </div>
+            </section>
         </div>
 
         <div class="col-lg-6">
-            <div class="panel subpanel podium-card">
+            <section class="panel subpanel podium-card">
                 <h3>Podio de productos con más ganancia</h3>
                 @if (podioGanancia.Any())
                 {
@@ -126,19 +134,19 @@
                 {
                     <div class="text-muted">No hay datos.</div>
                 }
-            </div>
+            </section>
         </div>
     </div>
 
-    <div class="mt-4 panel subpanel">
-        <div class="d-flex justify-content-between align-items-center mb-3 gap-3 flex-wrap">
+    <section class="mt-4 panel subpanel">
+        <header class="d-flex justify-content-between align-items-center mb-3 gap-3 flex-wrap">
             <h3 class="mb-0">Últimos productos vendidos</h3>
-            <form method="get" asp-action="Historial" class="d-flex align-items-center gap-2 ms-auto" style="max-width: 460px; width: 100%;">
+            <form method="get" asp-action="Historial" class="d-flex align-items-center gap-2 ms-auto historial-busqueda" role="search">
                 <input type="hidden" name="rango" value="@rango" />
-                <input type="text" name="busqueda" class="form-control" value="@busqueda" placeholder="Buscar por nombre, SKU o categoría" />
+                <input type="text" name="busqueda" class="form-control" value="@busqueda" placeholder="Buscar por nombre, SKU o categoría" aria-label="Buscar en los últimos productos vendidos" />
                 <button type="submit" class="btn btn-primary">Buscar</button>
             </form>
-        </div>
+        </header>
 
         <table class="table table-striped align-middle" id="ultimosProductosVendidosTable">
             <thead>
@@ -186,36 +194,38 @@
                 </button>
             </div>
         }
-    </div>
-</div>
+    </section>
+</section>
 
-<script>
-    (() => {
-        const rows = Array.from(document.querySelectorAll('.venta-row'));
-        const button = document.getElementById('verMasProductosBtn');
+@section Scripts {
+    <script>
+        (() => {
+            const rows = Array.from(document.querySelectorAll('.venta-row'));
+            const button = document.getElementById('verMasProductosBtn');
 
-        if (!button || rows.length === 0) {
-            return;
-        }
+            if (!button || rows.length === 0) {
+                return;
+            }
 
-        let visibleCount = 5;
+            let visibleCount = 5;
 
-        const updateRows = () => {
-            rows.forEach((row, index) => {
-                row.style.display = index < visibleCount ? '' : 'none';
+            const updateRows = () => {
+                rows.forEach((row, index) => {
+                    row.style.display = index < visibleCount ? '' : 'none';
+                });
+
+                const totalRows = rows.length;
+                button.disabled = visibleCount >= totalRows;
+                button.textContent = visibleCount >= totalRows ? 'No hay más productos' : 'Ver más productos';
+            };
+
+            button.addEventListener('click', () => {
+                const totalRows = rows.length;
+                visibleCount = Math.min(visibleCount + 5, totalRows);
+                updateRows();
             });
 
-            const totalRows = rows.length;
-            button.disabled = visibleCount >= totalRows;
-            button.textContent = visibleCount >= totalRows ? 'No hay más productos' : 'Ver más productos';
-        };
-
-        button.addEventListener('click', () => {
-            const totalRows = rows.length;
-            visibleCount = Math.min(visibleCount + 5, totalRows);
             updateRows();
-        });
-
-        updateRows();
-    })();
-</script>
+        })();
+    </script>
+}

@@ -35,13 +35,13 @@
 }
 
 <div class="dashboard-shell">
-    <div class="welcome-row mb-4">
+    <header class="welcome-row mb-4">
         <div>
             <p class="eyebrow">Panel principal</p>
             <h1 class="welcome-title">Hola, @nombre</h1>
             <p class="welcome-subtitle">@nombreEmpresa · Un recorrido sensillo para gestionar mejor</p>
         </div>
-    </div>
+    </header>
 
     <div class="row g-3 mb-4">
         <div class="col-lg-4 col-md-6">
@@ -76,9 +76,9 @@
         <button type="button" id="iaStockAnalyze" class="btn btn-primary btn-sm">Analizar con IA</button>
     </section>
 
-    <div class="summary-panel mb-4">
+    <section class="summary-panel mb-4" aria-labelledby="resumen-negocio-titulo">
         <div class="summary-header">
-            <h3>Mini resumen de Mi negocio</h3>
+            <h3 id="resumen-negocio-titulo">Mini resumen de Mi negocio</h3>
         </div>
 
         <div class="row g-3">
@@ -111,23 +111,23 @@
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
     <div class="row g-4">
         <div class="col-xl-5 col-lg-6">
-            <div class="chart-card">
+            <section class="chart-card">
                 <div class="chart-header">
                     <h4>Ventas por período</h4>
-                    <div class="d-flex align-items-center gap-2 flex-wrap">
-                        <select id="granularidadPeriodo" class="form-control form-control-sm" style="width: 110px;">
+                    <div class="chart-filters">
+                        <select id="granularidadPeriodo" class="form-control form-control-sm chart-filter-select" aria-label="Agrupar ventas por">
                             <option value="dia">Día</option>
                             <option value="semana">Semana</option>
                             <option value="mes" selected>Mes</option>
                             <option value="anio">Año</option>
                         </select>
-                        <input type="date" id="fechaInicioPeriodo" class="form-control form-control-sm" style="width: 150px;" />
+                        <input type="date" id="fechaInicioPeriodo" class="form-control form-control-sm" aria-label="Fecha de inicio" />
                         <span class="text-muted">a</span>
-                        <input type="date" id="fechaFinPeriodo" class="form-control form-control-sm" style="width: 150px;" />
+                        <input type="date" id="fechaFinPeriodo" class="form-control form-control-sm" aria-label="Fecha de fin" />
                         <button type="button" id="aplicarRangoPeriodo" class="btn btn-sm btn-primary">Aplicar</button>
                     </div>
                 </div>
@@ -147,11 +147,11 @@
                         </div>
                     }
                 </div>
-            </div>
+            </section>
         </div>
 
         <div class="col-xl-4 col-lg-6">
-            <div class="chart-card">
+            <section class="chart-card">
                 <div class="chart-header">
                     <h4>Ganancia neta por categoría</h4>
                     <small>En miles de ARS</small>
@@ -172,11 +172,11 @@
                         </div>
                     }
                 </div>
-            </div>
+            </section>
         </div>
 
         <div class="col-xl-3 col-lg-12">
-            <div class="chart-card donut-card">
+            <section class="chart-card donut-card">
                 <div class="chart-header">
                     <h4>Participación en ventas</h4>
                 </div>
@@ -199,7 +199,7 @@
                         }
                     </div>
                 </div>
-            </div>
+            </section>
         </div>
     </div>
 </div>

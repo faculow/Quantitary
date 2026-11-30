@@ -20,23 +20,23 @@
     var resultadoVisual = Math.Abs(formulaGanancia);
 }
 
-<div class="panel quantitary-page analysis-page">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 quantitary-page-header">
+<section class="panel quantitary-page analysis-page">
+    <header class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 quantitary-page-header">
         <div>
             <h2 class="mb-1">Ventas y ganancias</h2>
             <p class="text-muted mb-0">Rango actual: @fechaInicio.ToString("dd/MM/yyyy") - @fechaFin.ToString("dd/MM/yyyy")</p>
         </div>
         <a asp-action="AnalisisProducto" class="btn btn-outline-primary">Analisis producto</a>
-    </div>
+    </header>
 
     <form method="get" asp-action="AnalisisVentasGanancias" class="row g-3 align-items-end mb-4">
         <div class="col-md-4">
-            <label class="form-label">Fecha inicio</label>
-            <input type="date" name="fechaInicio" value="@fechaInicio.ToString("yyyy-MM-dd")" class="form-control" />
+            <label class="form-label" for="fechaInicio">Fecha inicio</label>
+            <input type="date" id="fechaInicio" name="fechaInicio" value="@fechaInicio.ToString("yyyy-MM-dd")" class="form-control" />
         </div>
         <div class="col-md-4">
-            <label class="form-label">Fecha fin</label>
-            <input type="date" name="fechaFin" value="@fechaFin.ToString("yyyy-MM-dd")" class="form-control" />
+            <label class="form-label" for="fechaFin">Fecha fin</label>
+            <input type="date" id="fechaFin" name="fechaFin" value="@fechaFin.ToString("yyyy-MM-dd")" class="form-control" />
         </div>
         <div class="col-md-4">
             <button type="submit" class="btn btn-primary w-100">Aplicar filtro</button>
@@ -84,7 +84,7 @@
 
     <div class="row g-4 mt-1">
         <div class="col-lg-6">
-            <div class="chart-card h-100">
+            <section class="chart-card h-100">
                 <div class="chart-header">
                     <h4>Ventas diarias</h4>
                     <small>Detallado por día</small>
@@ -104,14 +104,14 @@
                         </div>
                     }
                 </div>
-            </div>
+            </section>
         </div>
 
         <div class="col-lg-6">
-            <div class="chart-card h-100">
+            <section class="chart-card h-100">
                 <div class="chart-header">
                     <h4>Fórmula de ganancia</h4>
-                    <button type="button" class="gain-help-button" aria-label="Mostrar cálculo de ganancia" aria-expanded="false">?</button>
+                    <button type="button" class="gain-help-button" aria-label="Mostrar cálculo de ganancia" aria-controls="detalleFormulaGanancia" aria-expanded="false">?</button>
                 </div>
 
                 <div class="ganancia-visual-card">
@@ -119,17 +119,17 @@
                         <div class="ganancia-visual-value">$@ganancias.ToString("N2")</div>
                     </div>
 
-                    <div class="gain-formula-detail" aria-live="polite">
+                    <div class="gain-formula-detail" id="detalleFormulaGanancia" aria-live="polite">
                         <div class="gain-formula-line">$@ventasTotales.ToString("N2") - $@gastosTotales.ToString("N2") = $@ganancias.ToString("N2")</div>
                     </div>
                 </div>
-            </div>
+            </section>
         </div>
     </div>
 
     <div class="row g-4 mt-1">
         <div class="col-lg-6">
-            <div class="chart-card h-100">
+            <section class="chart-card h-100">
                 <div class="chart-header">
                     <h4>Venta por semana</h4>
                     <small>Acumulado por semanas dentro del período</small>
@@ -149,11 +149,11 @@
                         </div>
                     }
                 </div>
-            </div>
+            </section>
         </div>
 
         <div class="col-lg-6">
-            <div class="chart-card h-100">
+            <section class="chart-card h-100">
                 <div class="chart-header">
                     <h4>Ganancia neta por categoría</h4>
                     <small>Netos por categoría durante el rango</small>
@@ -173,7 +173,7 @@
                         </div>
                     }
                 </div>
-            </div>
+            </section>
         </div>
     </div>
-</div>
+</section>

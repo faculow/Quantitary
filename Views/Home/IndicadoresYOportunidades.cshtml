@@ -11,13 +11,13 @@
         && !string.Equals(proximoPaso, "Sin datos", StringComparison.OrdinalIgnoreCase);
 }
 
-<div class="panel indicadores-shell quantitary-page">
+<section class="panel indicadores-shell quantitary-page">
     @if (!string.IsNullOrWhiteSpace(resumenProgramado))
     {
         <div class="alert alert-info alert-compact mt-2 mb-3">@resumenProgramado</div>
     }
 
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 quantitary-page-header">
+    <header class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 quantitary-page-header">
         <div>
             <p class="eyebrow">Indicadores</p>
             <h2 class="mb-1">Indicadores y oportunidades</h2>
@@ -31,7 +31,7 @@
                 <button type="submit" class="btn btn-outline-secondary">Programar</button>
             </form>
         </div>
-    </div>
+    </header>
 
     <div class="row g-3 mb-4">
         <div class="col-md-3">
@@ -61,156 +61,156 @@
         </div>
     </div>
 
-    <div class="card shadow-sm mb-4">
+    <section class="card shadow-sm mb-4">
         <div class="card-body">
             <h5 class="card-title">Qué hacer ahora</h5>
-        <div class="row g-3">
-            <div class="col-lg-6">
-                <div class="list-card">
-                    <div class="list-card-header">
-                        <h4>Reponer</h4>
-                        <details class="list-card-help">
-                            <summary class="gain-help-button" aria-label="Ver explicación de Reponer">?</summary>
-                            <p class="list-card-description">Aqui se muestran los productos con una cantidad de stock menor a la indicada</p>
-                        </details>
-                    </div>
-                    @if (Model.ProductosReponer.Any())
-                    {
-                        <ul>
-                            @foreach (var producto in Model.ProductosReponer)
-                            {
-                                <li>@producto</li>
-                            }
-                        </ul>
-                    }
-                    else
-                    {
-                        <p>Sin urgencias</p>
-                    }
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <article class="list-card">
+                        <div class="list-card-header">
+                            <h4>Reponer</h4>
+                            <details class="list-card-help">
+                                <summary class="gain-help-button" aria-label="Ver explicación de Reponer">?</summary>
+                                <p class="list-card-description">Aqui se muestran los productos con una cantidad de stock menor a la indicada</p>
+                            </details>
+                        </div>
+                        @if (Model.ProductosReponer.Any())
+                        {
+                            <ul>
+                                @foreach (var producto in Model.ProductosReponer)
+                                {
+                                    <li>@producto</li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <p>Sin urgencias</p>
+                        }
+                    </article>
                 </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="list-card">
-                    <h4>Comprar menos</h4>
-                    @if (Model.ProductosComprarMenos.Any())
-                    {
-                        <ul>
-                            @foreach (var producto in Model.ProductosComprarMenos)
-                            {
-                                <li>@producto</li>
-                            }
-                        </ul>
-                    }
-                    else
-                    {
-                        <p>Todo bien</p>
-                    }
+                <div class="col-lg-6">
+                    <article class="list-card">
+                        <h4>Comprar menos</h4>
+                        @if (Model.ProductosComprarMenos.Any())
+                        {
+                            <ul>
+                                @foreach (var producto in Model.ProductosComprarMenos)
+                                {
+                                    <li>@producto</li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <p>Todo bien</p>
+                        }
+                    </article>
                 </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="list-card">
-                    <div class="list-card-header">
-                        <h4>Comprar más</h4>
-                        <details class="list-card-help">
-                            <summary class="gain-help-button" aria-label="Ver explicación de Comprar más">?</summary>
-                            <p class="list-card-description">Estos son los productos de alta rotacion que recomendamos comprar mas ya que tienen alta posibilidad de venta adquiriendo mayor stock</p>
-                        </details>
-                    </div>
-                    @if (Model.ProductosComprarMas.Any())
-                    {
-                        <ul>
-                            @foreach (var producto in Model.ProductosComprarMas)
-                            {
-                                <li>@producto</li>
-                            }
-                        </ul>
-                    }
-                    else
-                    {
-                        <p>Sin acción</p>
-                    }
+                <div class="col-lg-6">
+                    <article class="list-card">
+                        <div class="list-card-header">
+                            <h4>Comprar más</h4>
+                            <details class="list-card-help">
+                                <summary class="gain-help-button" aria-label="Ver explicación de Comprar más">?</summary>
+                                <p class="list-card-description">Estos son los productos de alta rotacion que recomendamos comprar mas ya que tienen alta posibilidad de venta adquiriendo mayor stock</p>
+                            </details>
+                        </div>
+                        @if (Model.ProductosComprarMas.Any())
+                        {
+                            <ul>
+                                @foreach (var producto in Model.ProductosComprarMas)
+                                {
+                                    <li>@producto</li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <p>Sin acción</p>
+                        }
+                    </article>
                 </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="list-card">
-                    <h4>Mín. reposición</h4>
-                    @if (Model.ProductosCambiarMinimo.Any())
-                    {
-                        <ul>
-                            @foreach (var producto in Model.ProductosCambiarMinimo)
-                            {
-                                <li>@producto</li>
-                            }
-                        </ul>
-                    }
-                    else
-                    {
-                        <p>En orden</p>
-                    }
+                <div class="col-lg-6">
+                    <article class="list-card">
+                        <h4>Mín. reposición</h4>
+                        @if (Model.ProductosCambiarMinimo.Any())
+                        {
+                            <ul>
+                                @foreach (var producto in Model.ProductosCambiarMinimo)
+                                {
+                                    <li>@producto</li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <p>En orden</p>
+                        }
+                    </article>
                 </div>
             </div>
         </div>
-        </div>
-    </div>
+    </section>
 
-    <div class="card shadow-sm mb-4">
+    <section class="card shadow-sm mb-4">
         <div class="card-body">
             <h5 class="card-title">Productos clave</h5>
-        <div class="table-responsive">
-            <table class="table table-striped align-middle mb-0">
-                <thead>
-                    <tr>
-                        <th>Producto</th>
-                        <th>Rot.</th>
-                        <th>Acción</th>
-                        <th>Stock</th>
-                        <th>Mín. rep.</th>
-                        <th>Compra</th>
-                        <th>Venta</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in Model.Productos)
-                    {
+            <div class="table-responsive">
+                <table class="table table-striped align-middle mb-0">
+                    <thead>
                         <tr>
-                            <td>@item.Nombre</td>
-                            <td>@item.Rotacion.ToString("0.##")</td>
-                            <td>
-                                <span class="badge @(item.AccionSugerida == "Reponer" ? "bg-warning text-dark" : item.AccionSugerida == "Comprar menos" ? "bg-secondary" : "bg-success")">
-                                    @item.AccionSugerida
-                                </span>
-                            </td>
-                            <td>@item.StockActual</td>
-                            <td>
-                                <span class="reorder-pill @(item.MinimoReposicionTexto.Contains("Subir") ? "reorder-up" : item.MinimoReposicionTexto.Contains("Bajar") ? "reorder-down" : "reorder-stable")">
-                                    @item.MinimoReposicionTexto
-                                </span>
-                            </td>
-                            <td>@item.CompraPlazoTexto</td>
-                            <td>@item.FechaVentaSugerida</td>
+                            <th>Producto</th>
+                            <th>Rot.</th>
+                            <th>Acción</th>
+                            <th>Stock</th>
+                            <th>Mín. rep.</th>
+                            <th>Compra</th>
+                            <th>Venta</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Productos)
+                        {
+                            <tr>
+                                <td>@item.Nombre</td>
+                                <td>@item.Rotacion.ToString("0.##")</td>
+                                <td>
+                                    <span class="badge @(item.AccionSugerida == "Reponer" ? "bg-warning text-dark" : item.AccionSugerida == "Comprar menos" ? "bg-secondary" : "bg-success")">
+                                        @item.AccionSugerida
+                                    </span>
+                                </td>
+                                <td>@item.StockActual</td>
+                                <td>
+                                    <span class="reorder-pill @(item.MinimoReposicionTexto.Contains("Subir") ? "reorder-up" : item.MinimoReposicionTexto.Contains("Bajar") ? "reorder-down" : "reorder-stable")">
+                                        @item.MinimoReposicionTexto
+                                    </span>
+                                </td>
+                                <td>@item.CompraPlazoTexto</td>
+                                <td>@item.FechaVentaSugerida</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
         </div>
-        </div>
-    </div>
+    </section>
 
-    <div class="card shadow-sm">
+    <section class="card shadow-sm">
         <div class="card-body">
             <h5 class="card-title">Resumen</h5>
-        <div class="status-summary compact-summary">
-            <span class="status-label">Estado:</span>
-            <strong>@Model.ResumenEstado</strong>
+            <div class="status-summary compact-summary">
+                <span class="status-label">Estado:</span>
+                <strong>@Model.ResumenEstado</strong>
+            </div>
+            <div class="mini-help">
+                <div><strong>Más vendido:</strong> @Model.ProductoMayorRotacion</div>
+                <div><strong>Más ventas:</strong> @Model.CategoriaMasVentas</div>
+                @if (mostrarProximoPaso)
+                {
+                    <div><strong>Próximo paso:</strong> @proximoPaso</div>
+                }
+            </div>
         </div>
-        <div class="mini-help">
-            <div><strong>Más vendido:</strong> @Model.ProductoMayorRotacion</div>
-            <div><strong>Más ventas:</strong> @Model.CategoriaMasVentas</div>
-            @if (mostrarProximoPaso)
-            {
-                <div><strong>Próximo paso:</strong> @proximoPaso</div>
-            }
-        </div>
-        </div>
-    </div>
-</div>
+    </section>
+</section>

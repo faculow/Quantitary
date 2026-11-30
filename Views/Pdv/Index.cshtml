@@ -14,10 +14,9 @@
             <span class="pdv-open-status"><i></i> Caja abierta</span>
         </header>
 
-        <form asp-action="Index" asp-controller="Pdv" method="get" class="pdv-search">
+        <form asp-action="Index" asp-controller="Pdv" method="get" class="pdv-search" role="search">
             <input type="hidden" name="categoria" value="@Model.Categoria" />
             <div class="pdv-search-field">
-              
                 <input type="text" name="filtro" value="@Model.Filtro" placeholder="Buscar por nombre o código SKU" aria-label="Buscar producto" />
             </div>
             <button type="submit">Buscar</button>
@@ -83,11 +82,11 @@
             <span>@Model.Carrito.Sum(item => item.Cantidad) productos</span>
         </header>
 
-        <div class="cart-items">
+        <div class="cart-items" aria-live="polite">
             @if (!Model.Carrito.Any())
             {
                 <div class="empty-cart">
-                    <span>🛒</span>
+                    <span aria-hidden="true">🛒</span>
                     <strong>Tu carrito está vacío</strong>
                     <small>Agregá productos desde el catálogo.</small>
                 </div>
