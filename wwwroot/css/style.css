@@ -4106,7 +4106,7 @@ body.landing-shell {
     gap: 10px;
 }
 .button-white {
-    color: #111a36;
+    color: #116acc !important; 
     background: #fff;
 }
 .button-dark-ghost {
