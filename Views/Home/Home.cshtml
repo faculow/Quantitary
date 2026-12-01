@@ -24,7 +24,7 @@
                 ? $"{productosSinStock} sin stock"
                 : $"{productosPocoStock} por debajo del mínimo";
 
-    var colores = new[] { "#2f80ed", "#27ae60", "#f2c94c", "#e67e22", "#9b59b6" };
+    var colores = new[] { "#1565d8", "#2e7d4f", "#f29f05", "#94a3b8", "#7c3aed" };
     var maxBarra = ventasPeriodo.Any() && ventasPeriodo.Max(v => v.Valor) > 0 ? ventasPeriodo.Max(v => v.Valor) : 1m;
     var maxCategoria = categorias.Any() && categorias.Max(v => v.Valor) > 0 ? categorias.Max(v => v.Valor) : 1m;
 }
@@ -141,7 +141,7 @@
                         <div class="bar-col">
                             <div class="bar-value">@punto.Valor.ToString("N0")</div>
                             <div class="bar-track">
-                                <div class="bar-fill" style="height:@alturaFinal%; background:@colores[i % colores.Length];"></div>
+                                <div class="bar-fill" style="height:@alturaFinal%;"></div>
                             </div>
                             <div class="bar-label">@punto.Label</div>
                         </div>
@@ -166,7 +166,7 @@
                         <div class="bar-col">
                             <div class="bar-value">@punto.Valor.ToString("N0")</div>
                             <div class="bar-track">
-                                <div class="bar-fill alternate" style="height:@alturaFinal%; background:@colores[i % colores.Length];"></div>
+                                <div class="bar-fill alternate" style="height:@alturaFinal%;"></div>
                             </div>
                             <div class="bar-label">@punto.Label</div>
                         </div>
@@ -207,7 +207,7 @@
 @section Scripts {
     <script>
         (() => {
-            const baseColors = ['#2f80ed', '#27ae60', '#f2c94c', '#e67e22', '#9b59b6'];
+            const baseColors = ['#1565d8', '#2e7d4f', '#f29f05', '#94a3b8', '#7c3aed'];
             const donut = document.getElementById('donutChart');
             const legendList = document.getElementById('legendList');
             const ventasPorPeriodoContainer = document.getElementById('ventasPorPeriodoContainer');
@@ -264,14 +264,13 @@
                 }
 
                 const maxValue = items.reduce((max, item) => Math.max(max, Number(item.valor || 0)), 1);
-                container.innerHTML = items.map((item, index) => {
+                container.innerHTML = items.map((item) => {
                     const altura = maxValue > 0 ? Math.max(10, (Number(item.valor || 0) / maxValue) * 100) : 10;
-                    const color = baseColors[index % baseColors.length];
                     return `
                         <div class="bar-col">
                             <div class="bar-value">${Number(item.valor || 0).toLocaleString('es-AR', { maximumFractionDigits: 0 })}</div>
                             <div class="bar-track">
-                                <div class="bar-fill ${type === 'categoria' ? 'alternate' : ''}" style="height:${altura}%; background:${color};"></div>
+                                <div class="bar-fill ${type === 'categoria' ? 'alternate' : ''}" style="height:${altura}%;"></div>
                             </div>
                             <div class="bar-label">${item.label}</div>
                         </div>

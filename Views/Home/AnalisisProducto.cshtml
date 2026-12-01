@@ -64,7 +64,7 @@
 
     <div class="row g-4 mb-4">
         <div class="col-lg-6">
-            <div class="card shadow-sm h-100">
+            <div class="card h-100">
                 <div class="card-body">
                     <h5 class="card-title">Ventas por mes</h5>
                     @if (ventasPorMes.Any())
@@ -98,7 +98,7 @@
         </div>
 
         <div class="col-lg-6">
-            <div class="card shadow-sm h-100">
+            <div class="card h-100">
                 <div class="card-body">
                     <h5 class="card-title">Interés/compra por mes</h5>
                     @if (interesCompraPorMes.Any())
@@ -132,7 +132,7 @@
         </div>
     </div>
 
-    <div class="card shadow-sm mb-4">
+    <div class="card mb-4">
         <div class="card-body">
             <h5 class="card-title">Ventas semanales por día</h5>
             @if (ventasSemana.Any())
@@ -199,7 +199,7 @@
                         <td>@producto.VentasMes</td>
                         <td>
                             <div class="d-flex gap-2">
-                                <a asp-controller="Stock" asp-action="Editar" asp-route-id="@producto.Id" class="btn btn-sm btn-warning">Editar</a>
+                                <a asp-controller="Stock" asp-action="Editar" asp-route-id="@producto.Id" class="btn btn-sm btn-outline-primary">Editar</a>
                                 <a asp-controller="Pdv" asp-action="Index" class="btn btn-sm btn-primary">Registrar</a>
                             </div>
                         </td>

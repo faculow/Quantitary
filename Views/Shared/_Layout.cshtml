@@ -41,11 +41,38 @@
     </script>
 </head>
 <body class="app-body">
+    <header class="topbar">
+        <div class="topbar-left">
+            <a class="brand-mini" asp-controller="Home" asp-action="Index">
+                <span class="brand-mini-box">
+                    <img src="~/images/quantitary-logo-app.png" alt="" class="brand-mini-logo" />
+                </span>
+                <span class="brand-mini-name">Quantitary</span>
+            </a>
+        </div>
+
+        <div class="topbar-right">
+            <button type="button" class="btn btn-icon" aria-label="Notificaciones">
+                <svg class="topbar-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                    <path d="M10 21h4"></path>
+                </svg>
+            </button>
+            <div class="user-pill">
+                <span class="user-avatar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+                    </svg>
+                </span>
+                <span>@(Context.Session.GetString("NombreUsuario") ?? "Usuario")</span>
+            </div>
+        </div>
+    </header>
+
     <div class="app-shell">
         <aside class="sidebar">
-            <div class="sidebar-brand">
-                <img src="~/images/quantitary-logo-app.png" alt="Quantitary" class="brand-logo" />
-            </div>
+            <p class="sidebar-label">Menú principal</p>
 
             <nav class="sidebar-nav">
                 <a asp-controller="Home" asp-action="Index" class="nav-link-side @(esInicio ? "active" : "")" aria-current="@(esInicio ? "page" : null)">
@@ -122,32 +149,6 @@
         </aside>
 
         <div class="main-panel">
-            <header class="topbar">
-                <div class="topbar-left">
-                    <a class="brand-mini" asp-controller="Home" asp-action="Index">
-                        <img src="~/images/quantitary-logo-app.png" alt="Quantitary" class="brand-mini-logo" />
-                    </a>
-                </div>
-
-                <div class="topbar-right">
-                    <button type="button" class="btn btn-icon" aria-label="Notificaciones">
-                        <svg class="topbar-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
-                            <path d="M10 21h4"></path>
-                        </svg>
-                    </button>
-                    <div class="user-pill">
-                        <span class="user-avatar-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <circle cx="12" cy="8" r="4"></circle>
-                                <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
-                            </svg>
-                        </span>
-                        <span>@(Context.Session.GetString("NombreUsuario") ?? "Usuario")</span>
-                    </div>
-                </div>
-            </header>
-
             <main class="content-area">
                 @RenderBody()
             </main>
