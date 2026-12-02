@@ -5216,6 +5216,32 @@ body.auth-page {
     .hero-copy {
         max-width: 700px;
     }
+    .hero h1 {
+    width: 100%;
+    margin: 0;
+    color: #0f172a;
+    font-size: 46px;
+    font-weight: 800;
+    }
+
+.landing-shell .eyebrow span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #86eda1;
+    box-shadow: 0 0 0 5px rgba(134, 237, 161, 0.2);
+}
+.hero h1 {
+    width: 100%;
+    margin: 0;
+    color: #111a36;
+    font-size: 44px;
+    font-weight: 800;
+}
+.hero h1 em {
+    color: #2b59ff;
+    font-style: normal;
+}
     .product-stage {
         max-width: 720px;
         width: 100%;
